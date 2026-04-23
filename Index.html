@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jordan Anderson | Dev & QA</title>
+
+<style>
+/* ===== BASE (BASIC + CLEAN PRO FOUNDATION) ===== */
+body {
+  margin: 0;
+  font-family: system-ui, Arial;
+  background: #0b0f1a;
+  color: white;
+}
+
+/* ===== HERO (FLASHY STARTUP STYLE) ===== */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(circle at top, #1d4ed8, #0b0f1a);
+}
+
+.hero h1 {
+  font-size: 60px;
+  margin: 0;
+  animation: fadeUp 1.5s ease;
+}
+
+.hero p {
+  color: #94a3b8;
+  margin-top: 10px;
+}
+
+.tagline {
+  color: #38bdf8;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+/* ===== ANIMATION ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SECTIONS (CLEAN PRO STRUCTURE) ===== */
+section {
+  max-width: 900px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+h2 {
+  color: #38bdf8;
+}
+
+/* ===== CARDS (PRO LOOK) ===== */
+.card {
+  background: #111827;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 12px;
+  border-left: 3px solid #3b82f6;
+}
+
+/* ===== BASIC TAG STYLE ===== */
+.tag {
+  display: inline-block;
+  background: #1d4ed8;
+  padding: 5px 10px;
+  margin: 5px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #64748b;
+  background: #0a0f1f;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Jordan Anderson</h1>
+  <p>Software Developer • QA Tester • System Builder</p>
+  <div class="tagline">I build systems. I break them. I fix them.</div>
+</div>
+
+<!-- ABOUT -->
+<section>
+  <h2>About Me</h2>
+  <div class="card">
+    I’m a software developer in training focused on QA testing and web development.
+    I build projects, break systems, and learn how software behaves in real-world environments.
+    I also have experience in audio engineering, which strengthens my attention to detail and workflow discipline.
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section>
+  <h2>Skills</h2>
+  <div class="card">
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+    <span class="tag">QA Testing</span>
+    <span class="tag">Bug Reporting</span>
+    <span class="tag">Debugging</span>
+    <span class="tag">Git</span>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section>
+  <h2>Projects</h2>
+
+  <div class="card">
+    <b>Portfolio Website</b>
+    <p>Responsive personal website showcasing dev skills.</p>
+  </div>
+
+  <div class="card">
+    <b>QA Bug Tracker Project</b>
+    <p>Simulated testing workflow with bug reporting structure.</p>
+  </div>
+
+  <div class="card">
+    <b>Audio Workflow Tool</b>
+    <p>Technical concept inspired by audio engineering systems.</p>
+  </div>
+</section>
+
+<!-- EXPERIENCE BONUS -->
+<section>
+  <h2>Additional Experience</h2>
+  <div class="card">
+    Audio engineering background — structured technical workflows, sound system setup, and detail-oriented production work.
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section>
+  <h2>Contact</h2>
+  <div class="card">
+    Email: youremail@example.com <br/>
+    GitHub: github.com/yourname
+  </div>
+</section>
+
+<footer>
+  © 2026 Jordan Anderson — Built while leveling up
+</footer>
+
+</body>
+</html>
