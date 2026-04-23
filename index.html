@@ -3,18 +3,44 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Jordan Anderson | Dev & QA</title>
+<title>Jordan Anderson | Systems Developer</title>
 
 <style>
-/* ===== BASE (BASIC + CLEAN PRO FOUNDATION) ===== */
+/* ===== BASE ===== */
 body {
   margin: 0;
   font-family: system-ui, Arial;
-  background: #0b0f1a;
+  background: #020617;
   color: white;
+  overflow-x: hidden;
 }
 
-/* ===== HERO (FLASHY STARTUP STYLE) ===== */
+/* ===== LOADING SCREEN ===== */
+#loader {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 999;
+  animation: fadeOut 3s forwards;
+  animation-delay: 2.5s;
+}
+
+#loader p {
+  color: #38bdf8;
+  font-family: monospace;
+  letter-spacing: 2px;
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* ===== HERO ===== */
 .hero {
   height: 100vh;
   display: flex;
@@ -22,13 +48,18 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: radial-gradient(circle at top, #1d4ed8, #0b0f1a);
+  background: radial-gradient(circle at top, #1d4ed8, #020617);
 }
 
 .hero h1 {
-  font-size: 60px;
+  font-size: 64px;
   margin: 0;
-  animation: fadeUp 1.5s ease;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #38bdf8; }
+  to { text-shadow: 0 0 25px #3b82f6; }
 }
 
 .hero p {
@@ -37,18 +68,12 @@ body {
 }
 
 .tagline {
-  color: #38bdf8;
   margin-top: 10px;
-  font-weight: bold;
+  color: #22c55e;
+  font-family: monospace;
 }
 
-/* ===== ANIMATION ===== */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ===== SECTIONS (CLEAN PRO STRUCTURE) ===== */
+/* ===== SECTIONS ===== */
 section {
   max-width: 900px;
   margin: auto;
@@ -57,18 +82,47 @@ section {
 
 h2 {
   color: #38bdf8;
+  border-left: 3px solid #38bdf8;
+  padding-left: 10px;
 }
 
-/* ===== CARDS (PRO LOOK) ===== */
+/* ===== CARDS ===== */
 .card {
-  background: #111827;
+  background: #0f172a;
   padding: 20px;
   margin: 15px 0;
   border-radius: 12px;
-  border-left: 3px solid #3b82f6;
+  border: 1px solid #1f2a44;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
 }
 
-/* ===== BASIC TAG STYLE ===== */
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #38bdf8;
+  box-shadow: 0 0 20px rgba(56,189,248,0.2);
+}
+
+/* animated scan line */
+.card::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: #38bdf8;
+  top: 0;
+  left: -100%;
+  animation: scan 4s infinite;
+}
+
+@keyframes scan {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+/* ===== TAGS ===== */
 .tag {
   display: inline-block;
   background: #1d4ed8;
@@ -78,88 +132,107 @@ h2 {
   font-size: 12px;
 }
 
+/* ===== TERMINAL STYLE ===== */
+.terminal {
+  font-family: monospace;
+  color: #22c55e;
+}
+
 /* ===== FOOTER ===== */
 footer {
   text-align: center;
   padding: 30px;
   color: #64748b;
-  background: #0a0f1f;
+  border-top: 1px solid #1f2a44;
 }
 </style>
 </head>
 
 <body>
 
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <p>booting system...</p>
+  <p>checking modules...</p>
+  <p>loading portfolio...</p>
+</div>
+
 <!-- HERO -->
 <div class="hero">
   <h1>Jordan Anderson</h1>
-  <p>Software Developer • QA Tester • System Builder</p>
-  <div class="tagline">I build systems. I break them. I fix them.</div>
+  <p>Software Developer • QA Engineer • System Analyst</p>
+  <div class="tagline">> system integrity: stable</div>
 </div>
 
 <!-- ABOUT -->
 <section>
-  <h2>About Me</h2>
+  <h2>ABOUT</h2>
   <div class="card">
-    I’m a software developer in training focused on QA testing and web development.
-    I build projects, break systems, and learn how software behaves in real-world environments.
-    I also have experience in audio engineering, which strengthens my attention to detail and workflow discipline.
+    I work on software the way real systems behave — not the way tutorials simplify them.
+    I focus on QA testing, frontend development, and identifying weak points in applications
+    before they become real problems.
   </div>
 </section>
 
 <!-- SKILLS -->
 <section>
-  <h2>Skills</h2>
+  <h2>CORE SYSTEMS</h2>
   <div class="card">
-    <span class="tag">HTML</span>
-    <span class="tag">CSS</span>
     <span class="tag">JavaScript</span>
+    <span class="tag">HTML/CSS</span>
     <span class="tag">QA Testing</span>
-    <span class="tag">Bug Reporting</span>
     <span class="tag">Debugging</span>
-    <span class="tag">Git</span>
+    <span class="tag">Bug Analysis</span>
+    <span class="tag">Git Workflow</span>
   </div>
 </section>
 
 <!-- PROJECTS -->
 <section>
-  <h2>Projects</h2>
+  <h2>ACTIVE MODULES</h2>
 
   <div class="card">
-    <b>Portfolio Website</b>
-    <p>Responsive personal website showcasing dev skills.</p>
+    <b>System Stress Analyzer</b><br>
+    Simulated failure conditions and edge-case testing workflows.
   </div>
 
   <div class="card">
-    <b>QA Bug Tracker Project</b>
-    <p>Simulated testing workflow with bug reporting structure.</p>
+    <b>Frontend Interface Build</b><br>
+    Responsive UI system built from scratch using core web fundamentals.
   </div>
 
   <div class="card">
-    <b>Audio Workflow Tool</b>
-    <p>Technical concept inspired by audio engineering systems.</p>
+    <b>Audio Signal Workflow Tool</b><br>
+    Technical system inspired by structured audio engineering pipelines.
   </div>
 </section>
 
-<!-- EXPERIENCE BONUS -->
+<!-- MINDSET -->
 <section>
-  <h2>Additional Experience</h2>
-  <div class="card">
-    Audio engineering background — structured technical workflows, sound system setup, and detail-oriented production work.
+  <h2>OPERATION LOG</h2>
+  <div class="card terminal">
+    > initialize system<br>
+    > run diagnostics<br>
+    > detect weak points<br>
+    > apply fixes<br>
+    > optimize performance<br>
+    > system stable
   </div>
 </section>
 
 <!-- CONTACT -->
 <section>
-  <h2>Contact</h2>
+  <h2>CONTACT</h2>
+
   <div class="card">
-    Email: youremail@example.com <br/>
-    GitHub: github.com/yourname
+    Email: <a href="mailto:TRV38STA@gmail.com">TRV38STA@gmail.com</a><br>
+    Phone: <a href="tel:+13182505674">(318) 250-5674</a><br>
+    GitHub: <a href="https://github.com/" target="_blank">github.com/yourname</a>
   </div>
 </section>
 
 <footer>
-  © 2026 Jordan Anderson — Built while leveling up
+  © 2026 Jordan Anderson — system running clean
 </footer>
 
 </body>
